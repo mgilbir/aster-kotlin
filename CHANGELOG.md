@@ -4,6 +4,36 @@ Notable changes, newest first. The release workflow reads the section for the
 version it is publishing and uses it as the release notes, so a version without a
 section here does not get released.
 
+## Unreleased
+
+### Added
+
+- **ktecma262 is exported from the `AsterVega` framework** (#624): `RegExp`, `MatchResult`, the two
+  error types, and the rest of ktecma262's public API — URI coding, ECMA number formatting,
+  identifier grammar. `RegExp` was reachable before, as `Ktecma262RegExp`, only because
+  `VegaValue.Pattern` names it: undocumented, without the error types, and on 0.3.0 any error it
+  raised terminated the process, so only `compileOrNull` was safe to call. A host
+  that validates input gets the same answer as a browser's `new RegExp(p, "u")`, the Android build
+  and a server, without linking a second Kotlin/Native framework, which would bring a second runtime
+  and `RegExp` types unrelated to these. `RegExpTests` in the Swift package covers compiling with
+  flags, `test`, `exec`'s UTF-16 offsets, `matchesEntirely`, and a syntax error and a step-limit
+  error caught as Swift errors.
+
+### Changed
+
+- **ktecma262 0.4.0**, up from 0.3.0. It marks every function that can throw `@Throws`, which is what
+  makes the export safe: before it, a `RegExpSyntaxError` or `RegExpStepLimitError` reaching Swift
+  terminated the process instead of becoming a `throw`. It also adds `RegExp.matchesEntirely`, the
+  whole-value check — which is why this does not add the `^(?:…)$` Swift helper #624 suggested:
+  under `m` that wrapper stops meaning "the whole input".
+
+### Breaking, from Swift
+
+- Three ktecma262 types that already crossed the boundary, because an exported type mentions them,
+  lose their prefix now that the module is exported: `Ktecma262RegExp` is `RegExp`,
+  `Ktecma262MatchResult` is `MatchResult` and `Ktecma262Syntax` is `Syntax`. Their members are
+  unchanged. Kotlin callers are unaffected.
+
 ## 0.7.1
 
 Vega 6.4.0, and everything it added: the `isoweek` time unit and functions, the 37 easing curves,

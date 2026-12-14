@@ -65,6 +65,15 @@ kotlin {
       // which meant a specification pasted into the Android demo drew a chart and the same text
       // pasted into the iOS one could not be read at all. That is not a host restriction.
       export(project(":vega-lite"))
+      // The ECMA-262 regular-expression engine, so a Swift host can validate a value with
+      // exactly the semantics of a browser's `new RegExp(p, "u")`, of the Android build and of a
+      // server (#624). It is linked into this framework anyway, as the engine's dependency, and
+      // `RegExp` already crossed under a `Ktecma262` prefix because `VegaValue.Pattern` names it;
+      // exporting makes that deliberate. The alternative, ktecma262's own XCFramework beside this
+      // one, puts a second Kotlin runtime and a second copy of the engine into the app, with
+      // `RegExp` types unrelated to these. Safe since ktecma262 0.4.0, which marks everything that
+      // can throw `@Throws`: before it, a syntax error reaching Swift terminated the process.
+      export(libs.ktecma262)
       // Debug: the two iOS slices, which is what the demo links. Release: those plus macOS, because
       // that is the artefact a consumer's manifest resolves and its platforms include macOS.
       if (
@@ -90,6 +99,9 @@ kotlin {
         // host calls with text a reader supplied, so its types have to arrive readable and not as
         // opaque handles. One-directional still — `:vega-lite` knows nothing about the runtime.
         api(project(":vega-lite"))
+        // `api` because it is exported, above; `:vega-model` already has it as `api`, but an
+        // `export(...)` should not depend on that staying true.
+        api(libs.ktecma262)
         api(libs.kotlinx.coroutines.core)
       }
     }

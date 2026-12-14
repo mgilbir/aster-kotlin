@@ -174,6 +174,23 @@ VegaChartView(scene: scene, session: session, gestures: .withoutDrag)
 
 A tap is a hover as well on a screen with no pointer, so `"tooltip": true` answers one.
 
+The framework also exports **ktecma262**, the ECMA-262 regular-expression engine the expression
+language runs on, so a Swift host can validate input with the semantics of a browser's
+`new RegExp(p, "u")`, of the Android build and of a server. Use it through `import AsterVega`; do not
+link ktecma262's own XCFramework as well, which would put a second Kotlin runtime and a second,
+unrelated `RegExp` type into the app. Errors are Swift `throw`s, with the Kotlin exception — and a
+syntax error's UTF-16 `position` — under `"KotlinException"` in the `NSError`'s `userInfo`:
+
+```swift
+import AsterVega
+
+let pattern = try RegExp.Companion.shared.compile(source: "^[\\p{L}][\\p{L}\\p{N}_]*$", flags: "u")
+let valid = try pattern.matchesEntirely(input: value)  // the whole value, as `(?:p)(?![\s\S])`
+```
+
+Its API follows ktecma262's releases through this project's: the version Swift sees is the one this
+release depends on.
+
 ### A hole in a chart, said rather than left
 
 An `image` mark whose URL nothing can resolve leaves a gap and the draw carries on — a chart is better
