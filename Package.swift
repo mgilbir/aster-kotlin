@@ -15,8 +15,8 @@ import PackageDescription
 //
 // `swift/AsterVegaRender/Package.swift` is the other half of this — it builds against a locally
 // compiled framework and is what the tests and `scripts/swift-test.sh` use.
-let version = "0.7.1"
-let checksum = "8a4c52f357c36663295e80767c1482143cbb138df220259bbf04297bda628c2d"
+let version = "0.7.2"
+let checksum = "90a85c7d2a76f2753ee85e544e007a9789d5f68a8a2dd97a928b37c86628b79a"
 
 let package = Package(
   name: "AsterVega",
