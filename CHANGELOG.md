@@ -4,7 +4,17 @@ Notable changes, newest first. The release workflow reads the section for the
 version it is publishing and uses it as the release notes, so a version without a
 section here does not get released.
 
-## Unreleased
+## 0.7.2
+
+Swift can use ktecma262, the ECMA-262 regular-expression engine Aster Vega runs on, through
+`import AsterVega`: compile a pattern with a browser's semantics, validate a whole value with
+`matchesEntirely`, and catch a syntax or step-limit error as a Swift `throw`. ktecma262 moves to 0.4.0
+to make that safe.
+
+**Numbered as a patch, but one change is source-incompatible from Swift.** Three ktecma262 types
+that already crossed the boundary lose their `Ktecma262` prefix (below). SwiftPM's `from: "0.7.1"`
+resolves to this release, so a Swift caller using one of the old names stops compiling on the next
+package update. From Kotlin nothing changes: the API dumps are identical to v0.7.1's.
 
 ### Added
 
